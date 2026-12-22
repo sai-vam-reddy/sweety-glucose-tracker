@@ -9,6 +9,9 @@ const router = Router();
 
 const toDto = (r) => ({ id: r.id, date: r.reading_date, slot: r.slot, slotLabel: SLOTS[r.slot], value: r.value });
 
+// "a Morning (fasting) reading" / "an After lunch reading"
+const duplicate = (slot) => new HttpError(409, `You already have ${/^[aeiou]/i.test(SLOTS[slot]) ? 'an' : 'a'} ${SLOTS[slot]} reading for this date.`, 'slot');
+
 // Checks the rules that depend on the user's OTHER readings that day.
 // `excludeId` is the reading being edited, so it does not conflict with itself.
 async function assertDayRules(userId, { date, slot }, excludeId = 0) {
@@ -18,10 +21,8 @@ async function assertDayRules(userId, { date, slot }, excludeId = 0) {
   );
   // Max-per-day is checked first. Otherwise, with 4 slots, it could never be the message shown.
   if (rows.length >= MAX_PER_DAY) throw new HttpError(409, 'You can add only 4 readings per day.', 'date');
-  if (rows.some((r) => r.slot === slot)) throw new HttpError(409, `You already have an ${SLOTS[slot]} reading for this date.`, 'slot');
+  if (rows.some((r) => r.slot === slot)) throw duplicate(slot);
 }
-
-const duplicate = (slot) => new HttpError(409, `You already have an ${SLOTS[slot]} reading for this date.`, 'slot');
 
 function readId(req) {
   const id = Number(req.params.id);

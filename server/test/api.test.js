@@ -78,6 +78,8 @@ test('only one reading per slot per day', async () => {
   const dup = await add(auth, { date: DAY, slot: 'after_lunch', value: 150 });
   assert.equal(dup.status, 409);
   assert.equal(dup.body.error, 'You already have an After lunch reading for this date.');
+  await add(auth, { date: DAY, slot: 'morning', value: 100 });
+  assert.equal((await add(auth, { date: DAY, slot: 'morning', value: 100 })).body.error, 'You already have a Morning (fasting) reading for this date.');
   assert.equal((await add(auth, { date: '2025-10-16', slot: 'after_lunch', value: 150 })).status, 201); // other day is fine
 });
 
