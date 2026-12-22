@@ -1,0 +1,9 @@
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { pool } from '../src/db.js';
+
+// Safe to run many times: the schema uses IF NOT EXISTS.
+const sql = fs.readFileSync(fileURLToPath(new URL('../db/schema.sql', import.meta.url)), 'utf8');
+await pool.query(sql);
+console.log('Database tables are ready.');
+await pool.end();
