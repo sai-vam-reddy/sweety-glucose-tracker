@@ -13,7 +13,7 @@ A small web app where a diabetes patient records up to 4 blood glucose readings 
 - Clear error messages for all 5 validation rules, shown in the UI
 - Reports: daily (with each reading and its slot), month-to-date, previous month. Each shows highest, lowest, average (1 decimal) and count, with a friendly empty state
 - Users only ever see their own readings
-- Bonus done: pagination on `GET /readings`, `docker-compose.yml` for PostgreSQL
+- Bonus done: pagination on `GET /readings`, `docker-compose.yml` for PostgreSQL, and a line chart of daily average readings over the month (hand-drawn SVG, no chart library; the shaded band is the 70–140 mg/dl target range, hover a point for its date and value)
 
 ## Requirements
 
@@ -102,7 +102,7 @@ server/src      app.js, routes/ (auth, readings, reports), validation.js, dates.
 server/db       schema.sql
 server/scripts  migrate.js, seed.js
 server/test     units.test.js, api.test.js
-client/src      App.jsx, api.js, components/ (AuthForm, Dashboard, ReadingForm, ReadingList, Reports)
+client/src      App.jsx, api.js, components/ (AuthForm, Dashboard, ReadingForm, ReadingList, Reports, ReadingChart)
 ```
 
 ## Notes

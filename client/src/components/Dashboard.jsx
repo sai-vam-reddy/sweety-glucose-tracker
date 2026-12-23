@@ -4,11 +4,13 @@ import { today } from '../format.js';
 import ReadingForm from './ReadingForm.jsx';
 import ReadingList from './ReadingList.jsx';
 import Reports from './Reports.jsx';
+import ReadingChart from './ReadingChart.jsx';
 
 export default function Dashboard() {
   const [date, setDate] = useState(today);          // the day being viewed
   const [readings, setReadings] = useState([]);
   const [report, setReport] = useState(null);
+  const [chartReadings, setChartReadings] = useState([]);
   const [editing, setEditing] = useState(null);     // the reading being edited, or null
   const [loadError, setLoadError] = useState('');
 
@@ -18,6 +20,12 @@ export default function Dashboard() {
       const [list, rep] = await Promise.all([api(`/readings?date=${date}&limit=10`), api(`/reports?date=${date}`)]);
       setReadings(list.data);
       setReport(rep);
+      // Chart data: this month's readings up to the viewed day.
+      // The API returns newest first, 100 per page; two pages cover a full month (max 4 x 31).
+      const monthStart = `${date.slice(0, 8)}01`;
+      const first = await api('/readings?limit=100&page=1');
+      const rest = first.total > 100 ? (await api('/readings?limit=100&page=2')).data : [];
+      setChartReadings([...first.data, ...rest].filter((r) => r.date >= monthStart && r.date <= date));
       setLoadError('');
     } catch (err) {
       setLoadError(err.message);
@@ -58,7 +66,10 @@ export default function Dashboard() {
           />
           <ReadingList readings={readings} date={date} onEdit={setEditing} onDelete={remove} />
         </div>
-        <Reports report={report} />
+        <div>
+          <Reports report={report} />
+          <ReadingChart readings={chartReadings} from={`${date.slice(0, 8)}01`} to={date} />
+        </div>
       </div>
     </>
   );

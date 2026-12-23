@@ -59,3 +59,12 @@ button.link { border: 0; background: none; padding: 0; color: var(--brand); text
 .mini li { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--line); color: var(--muted); }
 .mini b { color: var(--text); }
 @media (max-width: 420px) { .stats { grid-template-columns: repeat(2, 1fr); } .fields { grid-template-columns: 1fr; } }
+
+.chartSvg { width: 100%; height: auto; display: block; margin-top: 8px; }
+.chartBand { fill: var(--ok); opacity: 0.12; }
+.chartGrid { stroke: var(--line); stroke-width: 1; }
+.chartLabel { fill: var(--muted); font-size: 11px; }
+.chartLine { stroke: var(--brand); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chartDot { fill: var(--card); stroke: var(--brand); stroke-width: 2; cursor: pointer; }
+.chartDot.active { fill: var(--brand); }
+.chartTip { fill: var(--text); font-size: 12px; font-weight: 600; }
