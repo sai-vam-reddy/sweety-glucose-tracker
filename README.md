@@ -23,7 +23,7 @@ A small web app where a diabetes patient records up to 4 blood glucose readings 
 ## Install
 
 ```bash
-git clone <your-repo-url> sweety && cd sweety
+git clone https://github.com/sai-vam-reddy/sweety-glucose-tracker.git sweety && cd sweety
 cp .env.example .env          # then edit JWT_SECRET (see the comment inside)
 cd server && npm install
 cd ../client && npm install
@@ -125,7 +125,7 @@ client/src      App.jsx, api.js, components/ (AuthForm, Dashboard, ReadingForm, 
 
 - Safer login: rate limiting, a token in an `httpOnly` cookie instead of `localStorage`, password reset, email verification
 - Frontend tests (React Testing Library) for the reading form, and a few end-to-end browser tests
-- A line chart of the month, and previous/next buttons for days and months
+- Previous/next buttons for days and months, and chart data fetched by date range instead of paging through recent readings
 - Per-user time zone; "mg/dl or mmol/l" setting
 - Highlight readings that are too high or too low, and export a report as PDF for the doctor
 - A proper migration tool instead of one `schema.sql`, and a Dockerfile for the app itself
